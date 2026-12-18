@@ -23,10 +23,10 @@ main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
 .sk{font-size:clamp(13px,2vw,15px);letter-spacing:.5em;color:var(--gold);opacity:.8;text-transform:uppercase}
 h1{font-weight:400;font-size:clamp(34px,min(9vw,8svh),76px);letter-spacing:.06em;line-height:1;text-shadow:0 0 40px #f2b55266}
 h1 small{display:block;font-size:.26em;letter-spacing:.55em;margin-top:12px;color:#e9e2d3b0}
-.frame{position:relative;width:min(240px,56vw,25svh);aspect-ratio:3/4.3;border-radius:999px 999px 6px 6px;perspective:900px;box-shadow:0 0 0 2px #f2b55244,0 0 80px #f2b55222}
+.frame{position:relative;width:min(250px,62vw,28svh);aspect-ratio:3/4.3;border-radius:999px 999px 6px 6px;perspective:900px;box-shadow:0 0 0 2px #f2b55244,0 0 80px #f2b55222}
 .inside{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 100%,#ffe3a8,#f2b552 40%,#8a4b12 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;color:#1a1004}
-.inside a{display:block;width:100%;padding:14px 8px;border:1px solid #1a100488;border-radius:99px;color:#1a1004;text-decoration:none;font-size:15px;letter-spacing:.06em;background:#ffffff40;transition:.3s}
-.inside a:hover{background:#1a1004;color:#ffe3a8}
+.inside a{display:block;width:100%;padding:10px 6px;border:1px solid #1a100455;border-radius:99px;color:#1a1004;text-decoration:none;text-align:center;white-space:nowrap;font-size:14px;letter-spacing:.03em;background:#ffffff40;transition:.3s}
+@media(hover:hover){.inside a:hover{background:#1a1004;color:#ffe3a8}}
 .inside p{font-size:12px;font-style:italic;opacity:.75;line-height:1.4}
 .door{position:absolute;inset:0;border:0;border-radius:inherit;cursor:pointer;transform-origin:left center;transition:transform 2s cubic-bezier(.6,0,.2,1);
  background:linear-gradient(90deg,#1b1209,#2a1b0d 50%,#1b1209);box-shadow:inset 0 0 0 8px #120c06,inset 0 0 0 9px #f2b55233}
@@ -43,10 +43,7 @@ h1 small{display:block;font-size:.26em;letter-spacing:.55em;margin-top:12px;colo
 .where{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);opacity:.7}
 .map{position:fixed;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 25%,transparent 100%);mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 25%,transparent 100%)}
 .map svg{width:100%;height:100%;opacity:.3}
-.snd{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:5;background:none;border:1px solid #f2b55255;border-radius:99px;color:#e9e2d3aa;padding:7px 14px;font:inherit;font-size:13px;letter-spacing:.15em;cursor:pointer}
-.snd.on{background:var(--gold);color:#120d04}
-.lang button,.snd{min-height:40px;padding:0 16px}
-@media(max-width:480px){.tag{padding:0 6px}.where{letter-spacing:.25em}.whispers span{font-size:13px}}
+.lang button,@media(max-width:480px){.tag{padding:0 6px}.where{letter-spacing:.25em}.whispers span{font-size:13px}}
 @media(max-height:520px){.tag,.sk,.hint,.where{display:none}main{flex-direction:row;flex-wrap:wrap;gap:12px 40px;padding:48px 16px 16px}.frame{width:min(150px,40svh)}h1{font-size:clamp(30px,9svh,56px)}}
 </style>
 </head>
@@ -54,7 +51,6 @@ h1 small{display:block;font-size:.26em;letter-spacing:.55em;margin-top:12px;colo
 <div class="dust" id="dust"></div>
 <div class="map"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#f2b552" stroke-width="1"><g opacity=".7"><ellipse cx="90" cy="180" rx="140" ry="90"/><ellipse cx="90" cy="180" rx="100" ry="60"/><ellipse cx="90" cy="180" rx="60" ry="34"/><ellipse cx="320" cy="600" rx="170" ry="110"/><ellipse cx="320" cy="600" rx="120" ry="72"/><ellipse cx="320" cy="600" rx="70" ry="38"/><ellipse cx="330" cy="260" rx="60" ry="130"/><ellipse cx="60" cy="680" rx="70" ry="50"/></g><path d="M30 760 C120 700 60 560 180 500 S300 380 240 300 S130 120 210 40" stroke-dasharray="3 7"/><path d="M200 28l16 24M216 28l-16 24"/><circle cx="30" cy="760" r="4"/></svg></div>
 <div class="whispers" id="wh"></div>
-<button class="snd" id="snd" data-t="snd"></button>
 <div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div>
 <main>
  <div class="sk">शम्भाला</div>
@@ -76,14 +72,14 @@ h1 small{display:block;font-size:.26em;letter-spacing:.55em;margin-top:12px;colo
 var WHATSAPP="https://chat.whatsapp.com/KAKivbtG0Du4mkYI2LHrhs";
 var INSTAGRAM="https://www.instagram.com/shambhala.the.lost.shrine";
 // ==================================
-var T={en:{sub:"THE LOST SHRINE",tag:"Beyond time and space. Those who truly seek themselves will find the door.",hint:"knock, if you dare",wa:"Enter the circle",ig:"Follow the trail",fine:"Nothing here is explained. That is the point.",snd:"♪ sound",w:["who knocks?","not everything is on the map","you were expected","one piece is missing","listen","come and see","it is not a place, it is a feeling","leave your map outside"]},
-ru:{sub:"ЗАТЕРЯННЫЙ ХРАМ",tag:"За пределами времени и пространства. Тот, кто по-настоящему ищет себя, найдёт дверь.",hint:"постучи, если решишься",wa:"Войти в круг",ig:"Идти по следу",fine:"Здесь ничего не объясняют. В этом весь смысл.",snd:"♪ звук",w:["кто там?","не всё есть на карте","тебя ждали","не хватает одного кусочка","прислушайся","приходи и увидишь","это не место, это состояние","оставь карту снаружи"]}};
+var T={en:{sub:"THE LOST SHRINE",tag:"Beyond time and space. Those who truly seek themselves will find the door.",hint:"knock, if you dare",wa:"Enter the circle",ig:"Follow the trail",fine:"Nothing here is explained. That is the point.",w:["who knocks?","not everything is on the map","you were expected","one piece is missing","listen","come and see","it is not a place, it is a feeling","leave your map outside"]},
+ru:{sub:"ЗАТЕРЯННЫЙ ХРАМ",tag:"За пределами времени и пространства. Тот, кто по-настоящему ищет себя, найдёт дверь.",hint:"постучи, если решишься",wa:"Войти в круг",ig:"Идти по следу",fine:"Здесь ничего не объясняют. В этом весь смысл.",w:["кто там?","не всё есть на карте","тебя ждали","не хватает одного кусочка","прислушайся","приходи и увидишь","это не место, это состояние","оставь карту снаружи"]}};
 var wh=document.getElementById('wh');
 for(var k=0;k<8;k++)wh.appendChild(document.createElement('span'));
 // place each whisper only where it cannot touch the main content
 function place(){
  var pad=18,W=innerWidth,H=innerHeight,block=[];
- document.querySelectorAll('.sk,h1,.frame,.hint,.tag,.where,.lang,.snd').forEach(function(e){var r=e.getBoundingClientRect();block.push([r.left-pad,r.top-pad,r.right+pad,r.bottom+pad])});
+ document.querySelectorAll('.sk,h1,.frame,.hint,.tag,.where,.lang').forEach(function(e){var r=e.getBoundingClientRect();block.push([r.left-pad,r.top-pad,r.right+pad,r.bottom+pad])});
  var spans=wh.querySelectorAll('span'),cands=[],i,j;
  for(i=0;i<14;i++)for(j=0;j<7;j++)cands.push([(j+.15)/7*W,(i+.2)/14*H]);
  var seed=7;cands.sort(function(){seed=(seed*9301+49297)%233280;return seed/233280-.5});
@@ -118,26 +114,9 @@ addEventListener('pointerdown',function(e){move(e.clientX,e.clientY-(e.pointerTy
 // dust
 var d=document.getElementById('dust');
 for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=(60+Math.random()*50)+'%';e.style.animationDuration=(8+Math.random()*14)+'s';e.style.animationDelay=(-Math.random()*20)+'s';d.appendChild(e)}
-// soundscape: wind, distant bell, knock (off until the visitor asks)
-var AC,master,snd=false,bellT;
-function initAudio(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
- var n=AC.sampleRate*2,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0),last=0;
- for(var i=0;i<n;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
- var src=AC.createBufferSource();src.buffer=buf;src.loop=true;
- var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.6;
- var g=AC.createGain();g.gain.value=.5;var lfo=AC.createOscillator();lfo.frequency.value=.12;
- var lg=AC.createGain();lg.gain.value=.3;lfo.connect(lg);lg.connect(g.gain);
- src.connect(f);f.connect(g);g.connect(master);src.start();lfo.start()}
-function bell(){if(!snd)return;var t=AC.currentTime;[392,588,1176].forEach(function(fr,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12/(i+1),t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+6);o.connect(g);g.connect(master);o.start(t);o.stop(t+6.2)})}
-function sched(){bellT=setTimeout(function(){bell();sched()},15000+Math.random()*15000)}
-function knockSnd(){if(!snd)return;[0,.25,.5].forEach(function(dt){var t=AC.currentTime+dt,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.25)})}
-document.getElementById('snd').onclick=function(){
- try{if(!AC)initAudio();AC.resume();snd=!snd;this.classList.toggle('on',snd);
- master.gain.linearRampToValueAtTime(snd?.4:0,AC.currentTime+1.5);
- clearTimeout(bellT);if(snd){setTimeout(bell,1800);sched()}}catch(e){}};
 // door
 var door=document.getElementById('door'),frame=document.getElementById('frame'),busy=false;
-door.onclick=function(){if(busy||frame.classList.contains('open'))return;busy=true;door.classList.add('knock');try{knockSnd()}catch(e){}
+door.onclick=function(){if(busy||frame.classList.contains('open'))return;busy=true;door.classList.add('knock');
  setTimeout(function(){door.classList.remove('knock');frame.classList.add('open')},550)};
 </script>
 </body>
