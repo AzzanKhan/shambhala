@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Shambhala · The Lost Shrine</title>
-<meta name="claude:search" content="A tiny mysterious landing page for Shambhala, The Lost Shrine, a hidden place in Arambol, Goa. Move your light through the dark, knock on the door, and it opens to a question: what are you searching for, a way to live or a place to stay. Short enquiry forms inside the door send a message to WhatsApp. English and Russian. Dark, golden, minimal.">
+<meta name="claude:search" content="A tiny mysterious landing page for Shambhala, The Lost Shrine, a hidden place in Arambol, Goa. Move your light through the dark, knock on the door, and it opens to a question: what are you searching for, a way to live or a place to stay. Each choice shows a few details and an interested button that opens a WhatsApp chat. English and Russian. Dark, golden, minimal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <style>
@@ -99,29 +99,21 @@ h2{font-size:19px}.row{gap:8px}.links a{font-size:11px;letter-spacing:.1em;paddi
   <div class="inside" id="inside" inert>
    <section class="scr on" id="q"><h2 data-t="q"></h2>
     <button type="button" class="btn" data-go="way" data-t="a1"></button>
-    <button type="button" class="btn" data-go="f2" data-t="a2"></button></section>
+    <button type="button" class="btn" data-go="stay" data-t="a2"></button></section>
    <section class="scr" id="way"><h2 data-t="a1"></h2>
     <p class="lead" data-t="lead"></p>
-    <div class="chips"><span data-t="c1"></span><span data-t="c2"></span><span data-t="c3"></span><span data-t="c4"></span><span data-t="c5"></span></div>
+    <div class="chips"><span data-t="c1"></span><span data-t="yoga"></span><span data-t="c2"></span><span data-t="c3"></span><span data-t="c4"></span><span data-t="c5"></span></div>
+    <p class="lead" data-t="wlead2"></p>
     <p class="lead" data-t="quiet"></p>
-    <button type="button" class="btn pri" data-go="f1" data-t="int"></button>
+    <a class="btn pri" id="bot1" target="_blank" rel="noopener" data-t="int"></a>
     <button type="button" class="back" data-go="q" data-t="back"></button></section>
-   <form class="scr" id="f1" novalidate><h2 data-t="h2f"></h2>
-    <input name="n" autocomplete="name" data-p="nm" aria-label="name">
-    <input name="m" type="tel" inputmode="tel" autocomplete="tel" data-p="mb" aria-label="mobile">
-    <p class="err" hidden data-t="err"></p>
-    <button type="submit" class="btn pri" data-t="send"></button>
-    <button type="button" class="back" data-go="way" data-t="back"></button></form>
-   <form class="scr" id="f2" novalidate><h2 data-t="a2"></h2>
-    <p class="lead" data-t="lead2"></p>
-    <input name="n" autocomplete="name" data-p="nm" aria-label="name">
-    <input name="m" type="tel" inputmode="tel" autocomplete="tel" data-p="mb" aria-label="mobile">
-    <div class="row"><input name="d" type="number" inputmode="numeric" min="1" data-p="dy" aria-label="days"><input name="p" type="number" inputmode="numeric" min="1" data-p="pp" aria-label="people"></div>
-    <p class="err" hidden data-t="err"></p>
-    <button type="submit" class="btn pri" data-t="send"></button>
-    <button type="button" class="back" data-go="q" data-t="back"></button></form>
-   <section class="scr" id="thx"><h2 data-t="thx"></h2><p class="lead" data-t="thx2"></p>
-    <a class="btn" id="again" target="_blank" rel="noopener" data-t="again"></a></section>
+   <section class="scr" id="stay"><h2 data-t="a2"></h2>
+    <p class="lead" data-t="stlead"></p>
+    <div class="chips"><span data-t="s1"></span><span data-t="s2"></span><span data-t="s3"></span><span data-t="s4"></span><span data-t="s5"></span><span data-t="s6"></span><span data-t="s7"></span><span data-t="s8"></span><span data-t="s9"></span></div>
+    <p class="lead" data-t="more"></p>
+    <p class="lead" data-t="rooms"></p>
+    <a class="btn pri" id="bot2" target="_blank" rel="noopener" data-t="int"></a>
+    <button type="button" class="back" data-go="q" data-t="back"></button></section>
   </div>
   <button class="door" id="door" aria-label="Knock"></button>
  </div>
@@ -135,24 +127,27 @@ h2{font-size:19px}.row{gap:8px}.links a{font-size:11px;letter-spacing:.1em;paddi
 <script>
 var WHATSAPP="https://chat.whatsapp.com/KAKivbtG0Du4mkYI2LHrhs";
 var INSTAGRAM="https://www.instagram.com/shambhala.the.lost.shrine";
-var WANUM="919540277972";
+var BOT="https://wa.me/message/TAJF55SQQFQBH1";
 var T={en:{sub:"THE LOST SHRINE",tag:"Beyond time and space. Those who truly seek themselves will find the door.",hint:"knock, if you dare",wa:"Enter the circle",ig:"Follow the trail",
 q:"What are you searching for?",a1:"A way to live",a2:"A place to stay",back:"← back",
 lead:"Nothing to achieve. Nothing to become. Just be here.",c1:"Silent meditation",c2:"Sauna",c3:"Bonfire",c4:"Ice bath",c5:"Satsang",quiet:"Evenings, in silence. Phones quiet, presence on.",int:"I'm interested",
 h2f:"Leave your name at the door",lead2:"Tell us a little about your stay.",nm:"Your name",mb:"Mobile number",dy:"Days",pp:"People",send:"Send via WhatsApp",
 err:"Please add the details above.",thx:"The door heard you.",thx2:"Press send in WhatsApp to complete your message.",again:"Open WhatsApp again",
+yoga:"Yoga",wlead2:"A sacred place where the ocean of silence flows. Mindfulness, awareness and witnessing are part of daily life.",stlead:"A fully furnished four-bedroom home with a spacious kitchen.",s1:"Swimming pool",s2:"Ice bath",s3:"Sauna",s4:"Garden",s5:"Wi-Fi",s6:"Drinking water",s7:"Washing machine",s8:"Covered parking",s9:"Relaxation area",more:"And much more.",rooms:"Individual rooms for a day, a week or a month.",
 w:["who knocks?","not everything is on the map","you were expected","one piece is missing","listen","come and see","it is not a place, it is a feeling","leave your map outside"]},
 ru:{sub:"ЗАТЕРЯННЫЙ ХРАМ",tag:"За пределами времени и пространства. Тот, кто по-настоящему ищет себя, найдёт дверь.",hint:"постучи, если решишься",wa:"Войти в круг",ig:"Идти по следу",
 q:"Что ты ищешь?",a1:"Способ жить",a2:"Место, где остановиться",back:"← назад",
 lead:"Нечего достигать. Не нужно становиться. Просто будь здесь.",c1:"Тихая медитация",c2:"Сауна",c3:"Костёр",c4:"Ледяная ванна",c5:"Сатсанг",quiet:"Вечерами, в тишине. Телефон на беззвучном, внимание здесь.",int:"Мне интересно",
 h2f:"Оставь имя у двери",lead2:"Расскажи немного о своём визите.",nm:"Твоё имя",mb:"Номер телефона",dy:"Дней",pp:"Человек",send:"Отправить в WhatsApp",
 err:"Заполни, пожалуйста, поля выше.",thx:"Дверь тебя услышала.",thx2:"Нажми «отправить» в WhatsApp, чтобы завершить сообщение.",again:"Открыть WhatsApp снова",
+yoga:"Йога",wlead2:"Священное место, где течёт океан тишины. Осознанность, внимательность и наблюдение — часть повседневной жизни.",stlead:"Полностью обставленный дом на четыре спальни с просторной кухней.",s1:"Бассейн",s2:"Ледяная ванна",s3:"Сауна",s4:"Сад",s5:"Wi-Fi",s6:"Питьевая вода",s7:"Стиральная машина",s8:"Крытая парковка",s9:"Зона отдыха",more:"И многое другое.",rooms:"Отдельные комнаты — на день, неделю или месяц.",
 w:["кто там?","не всё есть на карте","тебя ждали","не хватает одного кусочка","прислушайся","приходи и увидишь","это не место, это состояние","оставь карту снаружи"]},
 hi:{sub:"खोया हुआ मंदिर",tag:"समय और स्थान से परे। जो सच में स्वयं को खोजते हैं, वही दरवाज़ा पाएँगे।",hint:"दस्तक दो, अगर हिम्मत हो",wa:"घेरे में आओ",ig:"राह पर चलो",
 q:"तुम क्या खोज रहे हो?",a1:"जीने का एक तरीका",a2:"ठहरने की जगह",back:"← वापस",
 lead:"कुछ पाना नहीं। कुछ बनना नहीं। बस यहाँ होना।",c1:"मौन ध्यान",c2:"सौना",c3:"अलाव",c4:"आइस बाथ",c5:"सत्संग",quiet:"शामों में, मौन के साथ। फ़ोन शांत, उपस्थिति जागृत।",int:"मुझे रुचि है",
 h2f:"दरवाज़े पर अपना नाम छोड़ो",lead2:"अपने ठहराव के बारे में थोड़ा बताओ।",nm:"तुम्हारा नाम",mb:"मोबाइल नंबर",dy:"दिन",pp:"लोग",send:"WhatsApp पर भेजें",
 err:"कृपया ऊपर की जानकारी भरें।",thx:"दरवाज़े ने तुम्हें सुन लिया।",thx2:"संदेश पूरा करने के लिए WhatsApp में 'भेजें' दबाओ।",again:"WhatsApp फिर से खोलें",
+yoga:"योग",wlead2:"एक पवित्र स्थान, जहाँ मौन का सागर बहता है। सजगता, जागरूकता और साक्षी भाव दैनिक जीवन का हिस्सा हैं।",stlead:"चार बेडरूम का पूरी तरह सुसज्जित घर, विशाल रसोई के साथ।",s1:"स्विमिंग पूल",s2:"आइस बाथ",s3:"सौना",s4:"बगीचा",s5:"Wi-Fi",s6:"पीने का पानी",s7:"वॉशिंग मशीन",s8:"ढकी हुई पार्किंग",s9:"विश्राम क्षेत्र",more:"और भी बहुत कुछ।",rooms:"अलग-अलग कमरे — एक दिन, एक सप्ताह या एक महीने के लिए।",
 w:["कौन दस्तक दे रहा है?","हर चीज़ नक्शे पर नहीं होती","तुम्हारा इंतज़ार था","एक टुकड़ा कम है","सुनो","आओ और देखो","यह जगह नहीं, एक एहसास है","अपना नक्शा बाहर छोड़ दो"]}};
 var wh=document.getElementById('wh');
 for(var k=0;k<8;k++)wh.appendChild(document.createElement('span'));
@@ -199,19 +194,7 @@ door.onclick=function(){if(busy||frame.classList.contains('open'))return;busy=tr
 // screens inside the door
 function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});inside.scrollTop=0}
 document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
-// forms -> WhatsApp (prefilled message to the client's number)
-function wire(id,kind,stay){
- var f=document.getElementById(id);
- f.onsubmit=function(ev){ev.preventDefault();
-  var g=function(n){return(f.elements[n]?f.elements[n].value:'').trim()};
-  var ok=g('n')&&g('m').replace(/\D/g,'').length>=7&&(!stay||(g('d')&&g('p')));
-  f.querySelector('.err').hidden=!!ok;if(!ok)return;
-  var lines=['Shambhala website enquiry','Looking for: '+kind,'Name: '+g('n'),'Mobile: '+g('m')];
-  if(stay)lines.push('Days: '+g('d'),'People: '+g('p'));
-  var url='https://wa.me/'+WANUM+'?text='+encodeURIComponent(lines.join('\n'));
-  document.getElementById('again').href=url;show('thx');window.open(url,'_blank')}}
-wire('f1','A way to live (interested)',false);
-wire('f2','A place to stay',true);
+document.getElementById('bot1').href=BOT;document.getElementById('bot2').href=BOT;
 </script>
 </body>
 </html>
