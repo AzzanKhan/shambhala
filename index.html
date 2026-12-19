@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Shambhala · The Lost Shrine</title>
-<meta name="claude:search" content="A tiny mysterious landing page for Shambhala, The Lost Shrine, a hidden place in Arambol, Goa. Move your light through the dark to find whispers, knock on the door, and it opens to links for the WhatsApp community and Instagram. Switch between English and Russian. Dark, golden, minimal.">
+<meta name="claude:search" content="A tiny mysterious landing page for Shambhala, The Lost Shrine, a hidden place in Arambol, Goa. Move your light through the dark, knock on the door, and it opens to a question: what are you searching for, a way to live or a place to stay. Short enquiry forms inside the door send a message to WhatsApp. English and Russian. Dark, golden, minimal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <style>
@@ -11,75 +11,154 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--deep);color:#e9e2d3;font-family:Georgia,'Times New Roman',serif;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle 260px at var(--x) var(--y),rgba(242,181,82,.13),transparent 70%);pointer-events:none}
-.dust i{position:fixed;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:.0;animation:float linear infinite}
+.dust i{position:fixed;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:0;animation:float linear infinite}
 @keyframes float{0%{transform:translateY(0);opacity:0}20%{opacity:.5}100%{transform:translateY(-110vh);opacity:0}}
-.whispers{position:fixed;inset:0;pointer-events:none;color:var(--gold);font-style:italic;letter-spacing:.08em;
- -webkit-mask-image:radial-gradient(circle 150px at var(--x) var(--y),#000 20%,transparent 100%);mask-image:radial-gradient(circle 150px at var(--x) var(--y),#000 20%,transparent 100%)}
-.whispers span{position:absolute;font-size:clamp(14px,2.2vw,20px);white-space:nowrap}
+.whispers,.map{position:fixed;inset:0;pointer-events:none;transition:opacity 1.5s}
+.opened .whispers,.opened .map{opacity:0}
+.whispers{color:var(--gold);font-style:italic;letter-spacing:.08em;-webkit-mask-image:radial-gradient(circle 150px at var(--x) var(--y),#000 20%,transparent 100%);mask-image:radial-gradient(circle 150px at var(--x) var(--y),#000 20%,transparent 100%)}
+.whispers span{position:absolute;font-size:clamp(13px,2.2vw,20px);white-space:nowrap}
+.map{-webkit-mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 25%,transparent 100%);mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 25%,transparent 100%)}
+.map svg{width:100%;height:100%;opacity:.3}
 .lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;z-index:5;display:flex;border:1px solid #f2b55255;border-radius:99px;overflow:hidden}
-.lang button{background:none;border:0;color:#e9e2d3aa;padding:7px 14px;font:inherit;font-size:13px;letter-spacing:.15em;cursor:pointer}
+.lang button{background:none;border:0;color:#e9e2d3aa;min-height:40px;min-width:48px;padding:0 15px;font:inherit;font-size:15px;letter-spacing:normal;cursor:pointer}
 .lang button.on{background:var(--gold);color:#120d04}
-main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.4svh,22px);padding:56px 20px;text-align:center}
-.sk{font-size:clamp(13px,2vw,15px);letter-spacing:.5em;color:var(--gold);opacity:.8;text-transform:uppercase}
-h1{font-weight:400;font-size:clamp(34px,min(9vw,8svh),76px);letter-spacing:.06em;line-height:1;text-shadow:0 0 40px #f2b55266}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.4svh,22px);padding:clamp(44px,7svh,56px) 20px;text-align:center;transition:padding 1s}
+.opened main{padding:50px 20px 14px}
+.sk{font-size:clamp(18px,3vw,22px);letter-spacing:normal;color:var(--gold);opacity:.8;text-transform:uppercase;max-height:30px;transition:max-height 1.2s,opacity 1s}
+.opened .sk{max-height:0;opacity:0;overflow:hidden}
+h1{font-weight:400;font-size:clamp(34px,min(9vw,8svh),76px);letter-spacing:.06em;line-height:1;text-shadow:0 0 40px #f2b55266;transition:font-size 1.4s}
+.opened h1{font-size:clamp(28px,min(7vw,5.5svh),48px)}
 h1 small{display:block;font-size:.26em;letter-spacing:.55em;margin-top:12px;color:#e9e2d3b0}
-.frame{position:relative;width:min(250px,62vw,28svh);aspect-ratio:3/4.3;border-radius:999px 999px 6px 6px;perspective:900px;box-shadow:0 0 0 2px #f2b55244,0 0 80px #f2b55222}
-.inside{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 100%,#ffe3a8,#f2b552 40%,#8a4b12 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;color:#1a1004}
-.inside a{display:block;width:100%;padding:10px 6px;border:1px solid #1a100455;border-radius:99px;color:#1a1004;text-decoration:none;text-align:center;white-space:nowrap;font-size:14px;letter-spacing:.03em;background:#ffffff40;transition:.3s}
-@media(hover:hover){.inside a:hover{background:#1a1004;color:#ffe3a8}}
-.inside p{font-size:12px;font-style:italic;opacity:.75;line-height:1.4}
-.door{position:absolute;inset:0;border:0;border-radius:inherit;cursor:pointer;transform-origin:left center;transition:transform 2s cubic-bezier(.6,0,.2,1);
- background:linear-gradient(90deg,#1b1209,#2a1b0d 50%,#1b1209);box-shadow:inset 0 0 0 8px #120c06,inset 0 0 0 9px #f2b55233}
+.frame{--w:min(250px,62vw,28svh);position:relative;width:var(--w);height:calc(var(--w)*1.43);border-radius:999px 999px 6px 6px;perspective:900px;box-shadow:0 0 0 2px #f2b55244,0 0 80px #f2b55222;transition:width 1.6s cubic-bezier(.6,0,.2,1) .3s,height 1.6s cubic-bezier(.6,0,.2,1) .3s}
+.frame.open{width:min(360px,90vw);height:max(340px,min(640px,calc(100svh - 250px)))}
+.inside{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 100%,#ffe3a8,#f2b552 40%,#8a4b12 100%);color:#1a1004;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;display:flex;flex-direction:column;padding:clamp(40px,14%,64px) 22px 22px;scrollbar-width:none}
+.inside::-webkit-scrollbar{display:none}
+.scr{display:none;flex-direction:column;gap:11px;margin:auto 0;text-align:center;opacity:0;transition:opacity .8s}
+.open .scr{opacity:1;transition-delay:1.3s}
+.scr.on{display:flex;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+h2{font-weight:400;font-size:22px;line-height:1.2}
+.lead{font-style:italic;font-size:14px;line-height:1.45;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chips span{border:1px solid #1a100440;border-radius:99px;padding:5px 12px;font-size:13px;background:#ffffff30}
+.btn{display:block;width:100%;padding:12px 8px;border:1px solid #1a100455;border-radius:99px;background:#ffffff40;color:#1a1004;font:inherit;font-size:15px;letter-spacing:.03em;text-align:center;text-decoration:none;cursor:pointer;transition:.3s}
+.btn.pri{background:#1a1004;color:#ffe3a8;border-color:#1a1004}
+@media(hover:hover){.btn:hover{background:#1a1004;color:#ffe3a8}}
+.back{align-self:center;background:none;border:0;color:#1a1004b8;font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;min-height:40px;padding:0 12px}
+input{width:100%;padding:12px 14px;border:1px solid #1a100455;border-radius:14px;background:#ffffff4a;color:#1a1004;font:inherit;font-size:16px;outline:0;-webkit-user-select:text;user-select:text}
+input::placeholder{color:#1a100488}
+input:focus{background:#ffffff80;border-color:#1a1004}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{font-size:13px;color:#6d1707;font-style:italic}
+.door{position:absolute;inset:0;border:0;border-radius:inherit;cursor:pointer;transform-origin:left center;transition:transform 2s cubic-bezier(.6,0,.2,1);background:linear-gradient(90deg,#1b1209,#2a1b0d 50%,#1b1209);box-shadow:inset 0 0 0 8px #120c06,inset 0 0 0 9px #f2b55233}
 .door::before{content:"";position:absolute;left:50%;top:44%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold),0 22px 0 -4px var(--gold);animation:pulse 3s ease-in-out infinite}
 .door::after{content:"";position:absolute;inset:14% 18% 40%;border:1px solid #f2b55222;border-radius:999px 999px 0 0}
 @keyframes pulse{50%{box-shadow:0 0 34px var(--gold),0 22px 0 -4px var(--gold)}}
 .door.knock{animation:knock .5s}
 @keyframes knock{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}}
-.open .door{transform:rotateY(-112deg);animation:none}
+.open .door{transform:rotateY(-112deg);animation:none;pointer-events:none}
 .open .door::before{animation:none}
-.hint{font-size:14px;letter-spacing:.2em;opacity:.65;font-style:italic;transition:opacity 1s}
-.open .hint{opacity:0}
-.tag{max-width:30em;font-size:clamp(14px,2vw,17px);line-height:1.6;color:#e9e2d3cc}
-.where{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);opacity:.7}
-.map{position:fixed;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 25%,transparent 100%);mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 25%,transparent 100%)}
-.map svg{width:100%;height:100%;opacity:.3}
-.lang button,@media(max-width:480px){.tag{padding:0 6px}.where{letter-spacing:.25em}.whispers span{font-size:13px}}
-@media(max-height:520px){.tag,.sk,.hint,.where{display:none}main{flex-direction:row;flex-wrap:wrap;gap:12px 40px;padding:48px 16px 16px}.frame{width:min(150px,40svh)}h1{font-size:clamp(30px,9svh,56px)}}
+.hint{font-size:14px;letter-spacing:.2em;opacity:.65;font-style:italic;max-height:40px;transition:opacity 1s,max-height 1.2s}
+.tag{max-width:30em;font-size:clamp(14px,2vw,17px);line-height:1.6;color:#e9e2d3cc;max-height:140px;transition:opacity 1s,max-height 1.2s}
+.opened .hint,.opened .tag{opacity:0;max-height:0;overflow:hidden}
+.foot{display:flex;flex-direction:column;align-items:center;gap:2px}
+.foot::before{content:"";width:120px;height:1px;margin-bottom:6px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.links a{display:inline-block;padding:10px 12px;color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.links i{color:var(--gold);opacity:.5;font-style:normal;font-size:10px}
+.where{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);opacity:.6}
+html[lang=hi] [data-t]{letter-spacing:normal}
+@media(max-width:480px){.tag{padding:0 6px}.where{letter-spacing:.25em}}
+@media(max-height:520px){.tag,.sk,.hint,.foot::before,.where{display:none}main{flex-direction:row;flex-wrap:wrap;gap:12px 40px;padding:48px 16px 56px}.frame{--w:min(150px,40svh)}h1{font-size:clamp(30px,9svh,56px)}.opened h1{display:none}.frame.open{width:min(420px,92vw);height:calc(100svh - 100px);min-height:0}.foot{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);left:0;right:0}.links a{padding:6px 10px}}
+@media(max-height:680px){.tag{display:none}}
+@media(min-width:600px) and (min-height:700px){
+.frame{--w:min(300px,34svh)}
+.frame.open{width:min(480px,72vw);height:max(380px,min(680px,calc(100svh - 280px)))}
+.inside{padding-left:34px;padding-right:34px}
+h2{font-size:27px}.lead{font-size:16px}.chips span{font-size:15px;padding:6px 14px}
+.btn{font-size:17px;padding:14px 10px}input{font-size:17px;padding:14px 16px}.back{font-size:14px}
+.links a{font-size:14px;letter-spacing:.2em}.where{font-size:13px}.hint{font-size:16px}
+.lang button{font-size:16px;padding:0 20px}}
+@media(max-width:340px){
+.lang{right:8px}.lang button{padding:0 10px;min-width:42px;font-size:14px}
+h1{letter-spacing:.03em}h1 small{letter-spacing:.35em}
+.frame.open{width:94vw}.inside{padding-left:16px;padding-right:16px}
+h2{font-size:19px}.row{gap:8px}.links a{font-size:11px;letter-spacing:.1em;padding:10px 8px}.where{letter-spacing:.18em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}.dust{display:none}}
 </style>
 </head>
 <body>
 <div class="dust" id="dust"></div>
 <div class="map"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#f2b552" stroke-width="1"><g opacity=".7"><ellipse cx="90" cy="180" rx="140" ry="90"/><ellipse cx="90" cy="180" rx="100" ry="60"/><ellipse cx="90" cy="180" rx="60" ry="34"/><ellipse cx="320" cy="600" rx="170" ry="110"/><ellipse cx="320" cy="600" rx="120" ry="72"/><ellipse cx="320" cy="600" rx="70" ry="38"/><ellipse cx="330" cy="260" rx="60" ry="130"/><ellipse cx="60" cy="680" rx="70" ry="50"/></g><path d="M30 760 C120 700 60 560 180 500 S300 380 240 300 S130 120 210 40" stroke-dasharray="3 7"/><path d="M200 28l16 24M216 28l-16 24"/><circle cx="30" cy="760" r="4"/></svg></div>
 <div class="whispers" id="wh"></div>
-<div class="lang"><button data-l="en" class="on">EN</button><button data-l="ru">RU</button></div>
+<div class="lang"><button data-l="en" class="on" lang="en" aria-label="English" title="English">En</button><button data-l="ru" lang="ru" aria-label="Русский" title="Русский">Ру</button><button data-l="hi" lang="hi" aria-label="हिन्दी" title="हिन्दी">हि</button></div>
 <main>
  <div class="sk">शम्भाला</div>
  <h1>Shambhala<small data-t="sub"></small></h1>
  <div class="frame" id="frame">
-  <div class="inside">
-   <a id="wa" target="_blank" rel="noopener" data-t="wa"></a>
-   <a id="ig" target="_blank" rel="noopener" data-t="ig"></a>
-   <p data-t="fine"></p>
+  <div class="inside" id="inside" inert>
+   <section class="scr on" id="q"><h2 data-t="q"></h2>
+    <button type="button" class="btn" data-go="way" data-t="a1"></button>
+    <button type="button" class="btn" data-go="f2" data-t="a2"></button></section>
+   <section class="scr" id="way"><h2 data-t="a1"></h2>
+    <p class="lead" data-t="lead"></p>
+    <div class="chips"><span data-t="c1"></span><span data-t="c2"></span><span data-t="c3"></span><span data-t="c4"></span><span data-t="c5"></span></div>
+    <p class="lead" data-t="quiet"></p>
+    <button type="button" class="btn pri" data-go="f1" data-t="int"></button>
+    <button type="button" class="back" data-go="q" data-t="back"></button></section>
+   <form class="scr" id="f1" novalidate><h2 data-t="h2f"></h2>
+    <input name="n" autocomplete="name" data-p="nm" aria-label="name">
+    <input name="m" type="tel" inputmode="tel" autocomplete="tel" data-p="mb" aria-label="mobile">
+    <p class="err" hidden data-t="err"></p>
+    <button type="submit" class="btn pri" data-t="send"></button>
+    <button type="button" class="back" data-go="way" data-t="back"></button></form>
+   <form class="scr" id="f2" novalidate><h2 data-t="a2"></h2>
+    <p class="lead" data-t="lead2"></p>
+    <input name="n" autocomplete="name" data-p="nm" aria-label="name">
+    <input name="m" type="tel" inputmode="tel" autocomplete="tel" data-p="mb" aria-label="mobile">
+    <div class="row"><input name="d" type="number" inputmode="numeric" min="1" data-p="dy" aria-label="days"><input name="p" type="number" inputmode="numeric" min="1" data-p="pp" aria-label="people"></div>
+    <p class="err" hidden data-t="err"></p>
+    <button type="submit" class="btn pri" data-t="send"></button>
+    <button type="button" class="back" data-go="q" data-t="back"></button></form>
+   <section class="scr" id="thx"><h2 data-t="thx"></h2><p class="lead" data-t="thx2"></p>
+    <a class="btn" id="again" target="_blank" rel="noopener" data-t="again"></a></section>
   </div>
   <button class="door" id="door" aria-label="Knock"></button>
  </div>
  <div class="hint" data-t="hint"></div>
  <p class="tag" data-t="tag"></p>
- <div class="where">Arambol · Goa</div>
+ <footer class="foot">
+  <nav class="links"><a id="wa" target="_blank" rel="noopener" data-t="wa"></a><i>✦</i><a id="ig" target="_blank" rel="noopener" data-t="ig"></a></nav>
+  <div class="where">Arambol · Goa</div>
+ </footer>
 </main>
 <script>
-// ====== EDIT THESE TWO LINKS ======
 var WHATSAPP="https://chat.whatsapp.com/KAKivbtG0Du4mkYI2LHrhs";
 var INSTAGRAM="https://www.instagram.com/shambhala.the.lost.shrine";
-// ==================================
-var T={en:{sub:"THE LOST SHRINE",tag:"Beyond time and space. Those who truly seek themselves will find the door.",hint:"knock, if you dare",wa:"Enter the circle",ig:"Follow the trail",fine:"Nothing here is explained. That is the point.",w:["who knocks?","not everything is on the map","you were expected","one piece is missing","listen","come and see","it is not a place, it is a feeling","leave your map outside"]},
-ru:{sub:"ЗАТЕРЯННЫЙ ХРАМ",tag:"За пределами времени и пространства. Тот, кто по-настоящему ищет себя, найдёт дверь.",hint:"постучи, если решишься",wa:"Войти в круг",ig:"Идти по следу",fine:"Здесь ничего не объясняют. В этом весь смысл.",w:["кто там?","не всё есть на карте","тебя ждали","не хватает одного кусочка","прислушайся","приходи и увидишь","это не место, это состояние","оставь карту снаружи"]}};
+var WANUM="919540277972";
+var T={en:{sub:"THE LOST SHRINE",tag:"Beyond time and space. Those who truly seek themselves will find the door.",hint:"knock, if you dare",wa:"Enter the circle",ig:"Follow the trail",
+q:"What are you searching for?",a1:"A way to live",a2:"A place to stay",back:"← back",
+lead:"Nothing to achieve. Nothing to become. Just be here.",c1:"Silent meditation",c2:"Sauna",c3:"Bonfire",c4:"Ice bath",c5:"Satsang",quiet:"Evenings, in silence. Phones quiet, presence on.",int:"I'm interested",
+h2f:"Leave your name at the door",lead2:"Tell us a little about your stay.",nm:"Your name",mb:"Mobile number",dy:"Days",pp:"People",send:"Send via WhatsApp",
+err:"Please add the details above.",thx:"The door heard you.",thx2:"Press send in WhatsApp to complete your message.",again:"Open WhatsApp again",
+w:["who knocks?","not everything is on the map","you were expected","one piece is missing","listen","come and see","it is not a place, it is a feeling","leave your map outside"]},
+ru:{sub:"ЗАТЕРЯННЫЙ ХРАМ",tag:"За пределами времени и пространства. Тот, кто по-настоящему ищет себя, найдёт дверь.",hint:"постучи, если решишься",wa:"Войти в круг",ig:"Идти по следу",
+q:"Что ты ищешь?",a1:"Способ жить",a2:"Место, где остановиться",back:"← назад",
+lead:"Нечего достигать. Не нужно становиться. Просто будь здесь.",c1:"Тихая медитация",c2:"Сауна",c3:"Костёр",c4:"Ледяная ванна",c5:"Сатсанг",quiet:"Вечерами, в тишине. Телефон на беззвучном, внимание здесь.",int:"Мне интересно",
+h2f:"Оставь имя у двери",lead2:"Расскажи немного о своём визите.",nm:"Твоё имя",mb:"Номер телефона",dy:"Дней",pp:"Человек",send:"Отправить в WhatsApp",
+err:"Заполни, пожалуйста, поля выше.",thx:"Дверь тебя услышала.",thx2:"Нажми «отправить» в WhatsApp, чтобы завершить сообщение.",again:"Открыть WhatsApp снова",
+w:["кто там?","не всё есть на карте","тебя ждали","не хватает одного кусочка","прислушайся","приходи и увидишь","это не место, это состояние","оставь карту снаружи"]},
+hi:{sub:"खोया हुआ मंदिर",tag:"समय और स्थान से परे। जो सच में स्वयं को खोजते हैं, वही दरवाज़ा पाएँगे।",hint:"दस्तक दो, अगर हिम्मत हो",wa:"घेरे में आओ",ig:"राह पर चलो",
+q:"तुम क्या खोज रहे हो?",a1:"जीने का एक तरीका",a2:"ठहरने की जगह",back:"← वापस",
+lead:"कुछ पाना नहीं। कुछ बनना नहीं। बस यहाँ होना।",c1:"मौन ध्यान",c2:"सौना",c3:"अलाव",c4:"आइस बाथ",c5:"सत्संग",quiet:"शामों में, मौन के साथ। फ़ोन शांत, उपस्थिति जागृत।",int:"मुझे रुचि है",
+h2f:"दरवाज़े पर अपना नाम छोड़ो",lead2:"अपने ठहराव के बारे में थोड़ा बताओ।",nm:"तुम्हारा नाम",mb:"मोबाइल नंबर",dy:"दिन",pp:"लोग",send:"WhatsApp पर भेजें",
+err:"कृपया ऊपर की जानकारी भरें।",thx:"दरवाज़े ने तुम्हें सुन लिया।",thx2:"संदेश पूरा करने के लिए WhatsApp में 'भेजें' दबाओ।",again:"WhatsApp फिर से खोलें",
+w:["कौन दस्तक दे रहा है?","हर चीज़ नक्शे पर नहीं होती","तुम्हारा इंतज़ार था","एक टुकड़ा कम है","सुनो","आओ और देखो","यह जगह नहीं, एक एहसास है","अपना नक्शा बाहर छोड़ दो"]}};
 var wh=document.getElementById('wh');
 for(var k=0;k<8;k++)wh.appendChild(document.createElement('span'));
-// place each whisper only where it cannot touch the main content
 function place(){
  var pad=18,W=innerWidth,H=innerHeight,block=[];
- document.querySelectorAll('.sk,h1,.frame,.hint,.tag,.where,.lang').forEach(function(e){var r=e.getBoundingClientRect();block.push([r.left-pad,r.top-pad,r.right+pad,r.bottom+pad])});
+ document.querySelectorAll('.sk,h1,.frame,.hint,.tag,.foot,.lang').forEach(function(e){var r=e.getBoundingClientRect();block.push([r.left-pad,r.top-pad,r.right+pad,r.bottom+pad])});
  var spans=wh.querySelectorAll('span'),cands=[],i,j;
  for(i=0;i<14;i++)for(j=0;j<7;j++)cands.push([(j+.15)/7*W,(i+.2)/14*H]);
  var seed=7;cands.sort(function(){seed=(seed*9301+49297)%233280;return seed/233280-.5});
@@ -95,29 +174,44 @@ function place(){
   if(!ok)s.style.display='none';
  });
 }
-addEventListener('resize',place);
+addEventListener('resize',function(){if(!document.body.classList.contains('opened'))place()});
 function setLang(l){document.documentElement.lang=l;
  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[l][e.dataset.t]});
+ document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=T[l][e.dataset.p]});
  wh.querySelectorAll('span').forEach(function(s,i){s.textContent=T[l].w[i]});
  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
  try{localStorage.setItem('l',l)}catch(e){}place()}
 document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 document.getElementById('wa').href=WHATSAPP;document.getElementById('ig').href=INSTAGRAM;
-var l0='en';try{l0=localStorage.getItem('l')||((navigator.language||'').slice(0,2)==='ru'?'ru':'en')}catch(e){}
+var l0='en';try{l0=localStorage.getItem('l')||({ru:'ru',hi:'hi'}[(navigator.language||'').slice(0,2)]||'en')}catch(e){}
 setLang(l0);
-// light follows finger/cursor; drifts by itself when idle
 var root=document.documentElement,idle=0,t=0;
 function move(x,y){root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');idle=Date.now()}
 addEventListener('pointermove',function(e){move(e.clientX,e.clientY-(e.pointerType==='touch'?70:0))});
 addEventListener('pointerdown',function(e){move(e.clientX,e.clientY-(e.pointerType==='touch'?70:0))});
 (function loop(){t+=.012;if(Date.now()-idle>2500){root.style.setProperty('--x',(50+38*Math.sin(t))+'%');root.style.setProperty('--y',(48+36*Math.sin(t*1.3+1))+'%')}requestAnimationFrame(loop)})();
-// dust
 var d=document.getElementById('dust');
 for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=(60+Math.random()*50)+'%';e.style.animationDuration=(8+Math.random()*14)+'s';e.style.animationDelay=(-Math.random()*20)+'s';d.appendChild(e)}
 // door
-var door=document.getElementById('door'),frame=document.getElementById('frame'),busy=false;
+var door=document.getElementById('door'),frame=document.getElementById('frame'),inside=document.getElementById('inside'),busy=false;
 door.onclick=function(){if(busy||frame.classList.contains('open'))return;busy=true;door.classList.add('knock');
- setTimeout(function(){door.classList.remove('knock');frame.classList.add('open')},550)};
+ setTimeout(function(){door.classList.remove('knock');frame.classList.add('open');document.body.classList.add('opened');inside.inert=false},550)};
+// screens inside the door
+function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});inside.scrollTop=0}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+// forms -> WhatsApp (prefilled message to the client's number)
+function wire(id,kind,stay){
+ var f=document.getElementById(id);
+ f.onsubmit=function(ev){ev.preventDefault();
+  var g=function(n){return(f.elements[n]?f.elements[n].value:'').trim()};
+  var ok=g('n')&&g('m').replace(/\D/g,'').length>=7&&(!stay||(g('d')&&g('p')));
+  f.querySelector('.err').hidden=!!ok;if(!ok)return;
+  var lines=['Shambhala website enquiry','Looking for: '+kind,'Name: '+g('n'),'Mobile: '+g('m')];
+  if(stay)lines.push('Days: '+g('d'),'People: '+g('p'));
+  var url='https://wa.me/'+WANUM+'?text='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('again').href=url;show('thx');window.open(url,'_blank')}}
+wire('f1','A way to live (interested)',false);
+wire('f2','A place to stay',true);
 </script>
 </body>
 </html>
