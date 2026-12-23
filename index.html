@@ -211,7 +211,7 @@ document.querySelectorAll('.stg').forEach(function(c){Array.prototype.forEach.ca
 function place(){
  var W=innerWidth,H=innerHeight,R={};
  ['.dsc','.kh','.lang'].forEach(function(q){var r=document.querySelector(q).getBoundingClientRect();R[q]=[r.left,r.top,r.right,r.bottom]});
- var tiers=[{p:14,b:['.dsc','.kh','.lang'],d:.17},{p:8,b:['.dsc','.kh','.lang'],d:.1},{p:6,b:['.dsc','.lang'],d:.07},{p:0,b:['.dsc'],d:0}];
+ var tiers=[{p:14,b:['.dsc','.kh','.lang'],d:.17},{p:8,b:['.dsc','.kh','.lang'],d:.1},{p:4,b:['.dsc','.kh','.lang'],d:.07},{p:0,b:['.dsc','.kh'],d:0}];
  var spans=wh.querySelectorAll('span'),cands=[],i,j,used=[],seed=11,mn=Math.min(W,H);
  for(i=0;i<26;i++)for(j=0;j<12;j++)cands.push([(j+.1)/12*W,(i+.1)/26*H]);
  cands.sort(function(){seed=(seed*9301+49297)%233280;return seed/233280-.5});
@@ -220,7 +220,7 @@ function place(){
   for(var t=0;t<tiers.length&&!ok;t++){var T_=tiers[t];
    for(i=0;i<cands.length&&!ok;i++){var x=cands[i][0],y=cands[i][1],b=[x,y,x+w,y+h];
     if(b[2]>W-6||b[3]>H-6||b[0]<6||b[1]<6)continue;
-    var hit=T_.b.some(function(q){var r=R[q];return b[0]<r[2]+T_.p&&b[2]>r[0]-T_.p&&b[1]<r[3]+T_.p&&b[3]>r[1]-T_.p});
+    var hit=T_.b.some(function(q){var r=R[q],pp=q==='.kh'?Math.max(T_.p,26):T_.p;return b[0]<r[2]+pp&&b[2]>r[0]-pp&&b[1]<r[3]+pp&&b[3]>r[1]-pp});
     if(hit)continue;
     var cx=x+w/2,cy=y+h/2,far=used.every(function(u){return Math.hypot(u[0]-cx,u[1]-cy)>=T_.d*mn&&!(b[0]<u[4]&&b[2]>u[2]&&b[1]<u[5]&&b[3]>u[3])});
     if(far){s.style.left=x+'px';s.style.top=y+'px';used.push([cx,cy,b[0]-10,b[1]-10,b[2]+10,b[3]+10]);ok=true}}}
