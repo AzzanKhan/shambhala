@@ -64,8 +64,9 @@ body[data-s=s1] .back{display:none}
 /* 2 doors */
 #s2 .inner{width:100%;gap:clamp(18px,4svh,40px)}
 .q{font-weight:500;color:#efc99b;text-shadow:0 0 6px rgba(0,0,0,.55);font-size:clamp(14px,3.7vw,21px);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;text-align:center;line-height:1.6;max-width:24em}
+.cq{font-size:clamp(12px,3.2vw,17px);max-width:26em;text-wrap:balance}
 .doors{display:flex;gap:clamp(14px,5vw,64px);justify-content:center}
-.door{--dw:min(41vw,280px,calc((100svh - 270px)*.588));position:relative;width:var(--dw);aspect-ratio:200/340;background:none;border:0;padding:0;cursor:pointer;transition:opacity 1s;container-type:inline-size}
+.door{--dw:min(41vw,280px,calc((100svh - 330px)*.588));position:relative;width:var(--dw);aspect-ratio:200/340;background:none;border:0;padding:0;cursor:pointer;transition:opacity 1s;container-type:inline-size}
 .dsvg{position:absolute;inset:0}
 .dsvg svg{width:100%;height:100%;display:block;overflow:visible}
 .fr{stroke:#b07d4f;transition:stroke .4s}
@@ -95,7 +96,7 @@ html[lang=hi] .txt p{line-height:1.6}
 .txt .close{font-size:calc(var(--fs)*1.25);font-style:italic;color:#f7dab2;margin-top:.5em}
 .enter{display:inline-block;margin-top:calc(var(--fs)*.9);min-height:48px;padding:13px 40px 13px 46px;background:#d9a876;border:1px solid #d9a876;color:#2a0c14;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.45em;text-transform:uppercase;line-height:1.4;transition:background .5s}
 @media(hover:hover){.enter:hover{background:#f0c492}}
-@media(max-height:520px){.q{font-size:12px;letter-spacing:.2em}#s2 .inner{gap:8px}.door{--dw:min(30vw,calc((100svh - 100px)*.588))}.kh{width:min(40vw,40svh)}.floor{display:none}#s1{touch-action:pan-y}}
+@media(max-height:520px){.q{font-size:12px;letter-spacing:.2em}#s2 .inner{gap:8px}.door{--dw:min(30vw,calc((100svh - 140px)*.588))}.kh{width:min(40vw,40svh)}.floor{display:none}#s1{touch-action:pan-y}}
 @media(prefers-reduced-motion:reduce){.dust{display:none}*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -125,6 +126,7 @@ html[lang=hi] .txt p{line-height:1.6}
   <button class="door" data-k="place"><span class="dsvg"></span><span class="dd" data-t="pd"></span><span class="tag" data-t="ph"></span></button>
   <button class="door" data-k="way"><span class="dsvg"></span><span class="dd" data-t="wd"></span><span class="tag" data-t="wy"></span></button>
  </div>
+ <p class="q cq" data-t="cq"></p>
 </div></div>
 <!-- 3 · A PLACE TO BE -->
 <div id="s3" class="scene wine pg"><div class="txt stg">
@@ -146,7 +148,7 @@ var WA="https://wa.me/917756940066?text=";
 var T={
 en:{back:"← Back",enter:"Enter",
 dh:"Discover Shambhala",d1:"If you are here, perhaps this is already part of your journey.",d2:"Don’t search for what can be seen. Discover what can be felt.",sign:"With Love and Awareness",
-q:"Choose how you would like to be part of Shambhala.",ph:"A place to be",wy:"A way to be",
+q:"What are you searching for?",cq:"Choose how you would like to be part of Shambhala.",ph:"A place to be",wy:"A way to be",
 pd:"Living at Shambhala and taking part in the shared life of the space.",wd:"Taking part in gatherings, practices and community life, without living at Shambhala.",
 sub:"शंभाला — Beyond time and space",
 p1:"Shambhala is not something to be found somewhere outside. The real Shambhala is within you. We can only offer a key. The rest of the journey is yours.",
@@ -162,7 +164,7 @@ m2:"Hello! I would like to become a Member of Shambhala and participate in its m
 w:["who knocks?","not everything is on the map","you were expected","one piece is missing","listen","come and see","it is not a place, it is a feeling","leave your map outside"]},
 ru:{back:"← Назад",enter:"Войти",
 dh:"Откройте Шамбалу",d1:"Если вы здесь, возможно, это уже часть вашего пути.",d2:"Не ищите то, что можно увидеть. Откройте то, что можно почувствовать.",sign:"С любовью и осознанностью",
-q:"Выберите, как вы хотите стать частью Шамбалы.",ph:"Место для бытия",wy:"Способ бытия",
+q:"Что вы ищете?",cq:"Выберите, как вы хотите стать частью Шамбалы.",ph:"Место для бытия",wy:"Способ бытия",
 pd:"Проживание в Шамбале и участие в общей жизни пространства.",wd:"Участие во встречах, практиках и жизни сообщества без проживания в Шамбале.",
 sub:"शंभाला — За пределами времени и пространства",
 p1:"Шамбалу не нужно искать где-то снаружи. Настоящая Шамбала — внутри вас. Мы можем лишь предложить ключ. Остальной путь — ваш.",
@@ -178,7 +180,7 @@ m2:"Здравствуйте! Хочу стать участником Шамб�
 w:["кто там?","не всё есть на карте","тебя ждали","не хватает одного кусочка","прислушайся","приходи и увидишь","это не место, это состояние","оставь карту снаружи"]},
 hi:{back:"← वापस",enter:"प्रवेश",
 dh:"शंभाला की खोज",d1:"अगर आप यहाँ हैं, तो शायद यह पहले से ही आपकी यात्रा का हिस्सा है।",d2:"जो देखा जा सकता है, उसे मत खोजिए। जो महसूस किया जा सकता है, उसे खोजिए।",sign:"प्रेम और जागरूकता के साथ",
-q:"चुनिए कि आप शंभाला का हिस्सा कैसे बनना चाहते हैं।",ph:"होने की जगह",wy:"होने का तरीका",
+q:"आप क्या खोज रहे हैं?",cq:"चुनिए कि आप शंभाला का हिस्सा कैसे बनना चाहते हैं।",ph:"होने की जगह",wy:"होने का तरीका",
 pd:"शंभाला में रहना और इस स्थान के साझा जीवन का हिस्सा बनना।",wd:"शंभाला में रहे बिना सभाओं, साधनाओं और समुदाय के जीवन में भाग लेना।",
 sub:"शंभाला — समय और स्थान से परे",
 p1:"शंभाला कहीं बाहर खोजने की चीज़ नहीं है। असली शंभाला आपके भीतर है। हम केवल एक चाबी दे सकते हैं। बाकी यात्रा आपकी है।",
